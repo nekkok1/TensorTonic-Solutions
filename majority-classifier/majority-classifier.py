@@ -8,7 +8,6 @@ def majority_classifier(y_train: list, X_test: list) -> np.ndarray:
     if len(X_test)==0:
         return np.asarray([])
 
-        
     y_train = np.asarray(y_train)
 
     classes, idx, counts = np.unique(y_train, return_index=True, return_counts=True)
@@ -17,7 +16,6 @@ def majority_classifier(y_train: list, X_test: list) -> np.ndarray:
 
     i = classes[mask][np.argmin(idx[mask])]
 
-    maj = np.full((len(X_test),), i)
+    maj = np.full((len(X_test),), i, dtype=int)
     
-
     return maj
